@@ -15,40 +15,28 @@ public class Main {
                 console.next();
             }
         }
-
     }
-
-    public static int digitsGet(int n) {
-        int numberDigits = 1;
-        for (int i = 1000000; i > 1; i = i / 10) {
-            if (((n % (i * 10)) / i) != 0 || numberDigits > 1) {
-                numberDigits *= 10;
-            }
-        }
-        return numberDigits;
-    }
-
     public static boolean isMonotone(int n) {
         boolean incBoolean = true;
         boolean decBoolean = true;
-        int numberDigits = digitsGet(n);
-        for (int i = numberDigits / 10; i >= 1; i = i / 10) {
-            int i1 = (n % (i * 100)) / (i * 10); // предыдущая цифра
-            int i2 = (n % (i * 10)) / i; // эта цифра
+        while (n > 9) {
+            int i1 =  n % 10;
+            int i2 = n % 100 / 10; // число левее
             if (i1 == i2) {
                 return false;
             }
             if (i1 > i2) {
-                incBoolean = false;
-            }
-            if (i1 < i2) {
                 decBoolean = false;
             }
-            if (!incBoolean && !decBoolean) {
-                break;
+            if (i1 < i2) {
+                incBoolean = false;
             }
+            if (!(decBoolean || incBoolean)) {
+                return false;
+            }
+            n =  n / 10;
         }
-        return incBoolean || decBoolean;
+        return true;
     }
 
     public static int nthMonotone(int n) {
